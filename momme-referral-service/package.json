@@ -1,0 +1,21 @@
+{
+  "name": "momme-referral-service",
+  "version": "1.0.0",
+  "description": "momme 微信服务号裂变邀请与奖励发放系统（独立部署 / 可整合 momme）",
+  "main": "src/app.js",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node scripts/seed.js",
+    "test": "node scripts/test.js"
+  },
+  "dependencies": {
+    "express": "^4.22.3",
+    "multer": "^2.5.0",
+    "mysql2": "^3.14.1",
+    "qrcode": "^1.5.4"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>momme 托育 · 好友同行邀请活动</title>
+<link rel="stylesheet" href="/css/app.css?v=20261221-2">
+</head>
+<body>
+<div class="mobile">
+  <!-- 公开活动页：扫码打开即可浏览，无需先授权 -->
+  <div class="hero">
+    <span class="badge" id="actBadge">momme 托育 · 老朋友专属邀请计划</span>
+    <h1>邀请一位好友，<br>一起解锁托育成长好课</h1>
+    <p id="actIntro">点下方「生成我的专属海报」，把好课分享给身边育儿好友；好友微信登记后邀请生效，达标即领课程礼券、体验课时与成长积分。</p>
+  </div>
+
+  <div id="inviterBanner" class="card inviter-banner" style="display:none">
+    <span class="avatar" id="inviterAvatar">好</span>
+    <div>
+      <b id="inviterName">好友</b> 邀请你一起参加
+      <div class="muted">看完活动点下方分享，即可生成你自己的专属海报</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>好友同行 · 成长礼遇</h2>
+    <div id="rewardSteps" class="steps"><div class="muted">加载中...</div></div>
+    <div id="actRules" class="tip" style="margin-top:14px;margin-bottom:0"></div>
+  </div>
+
+  <!-- 固定主操作：点分享才按需授权、生成最新二维码海报 -->
+  <div class="cta-bar">
+    <button class="btn cta-btn" id="btnShare">生成我的专属海报 · 分享给好友</button>
+    <div class="muted" id="ctaHint">扫码看活动 → 点分享生成带自己二维码的海报 → 好友扫码继续传递</div>
+  </div>
+
+  <!-- 授权面板：仅点击分享且未授权时出现 -->
+  <div id="authBox" class="card" style="display:none">
+    <h2>微信授权，生成你的专属海报</h2>
+    <p class="muted" id="authHint" style="margin-bottom:14px"></p>
+    <div id="mockChoices"></div>
+    <div id="realAuth" style="display:none">
+      <button class="btn" id="btnRealOauth" style="width:100%">微信授权并生成海报</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <input id="customOpenid" placeholder="或输入自定义模拟微信号（演示）" style="flex:1;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:13px">
+      <button class="btn ghost sm" id="btnCustomOauth">以此身份授权</button>
+    </div>
+    <button class="btn ghost sm" id="btnCancelAuth" style="margin-top:10px">先看看活动</button>
+  </div>
+
+  <!-- 最新专属海报 -->
+  <div id="posterBox" class="card" style="display:none">
+    <div class="row">
+      <h2 style="margin:0">我的专属活动海报</h2>
+      <span class="badge green right" id="posterVersion">最新二维码</span>
+    </div>
+    <p class="muted" style="margin-top:6px">每次点分享都会重新生成带最新二维码的海报，保存图片发给好友即可。</p>
+    <div class="poster-wrap" id="posterWrap"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="btnSavePoster" style="flex:1">保存海报图片</button>
+      <button class="btn ghost" id="btnRegenerate">重新生成最新海报</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <input id="shareLink" readonly style="flex:1;border:1px solid var(--line);border-radius:9px;padding:8px;font-size:12px;background:var(--bg)">
+      <button class="btn sm ghost" id="btnCopy">复制链接</button>
+    </div>
+    <div class="tip" style="margin-top:12px;margin-bottom:0">好友扫这张海报 → 先看到活动页 → 点分享生成 TA 的专属海报，邀请关系自动记在你名下。</div>
+  </div>
+
+  <!-- 授权后的个人中心（补充信息，不作为首屏门槛） -->
+  <div id="appBox" style="display:none">
+    <div class="card">
+      <div class="row">
+        <div class="avatar" id="userAvatar">家</div>
+        <div>
+          <h3 id="userName">微信家长</h3>
+          <div class="muted" id="userMeta"></div>
+        </div>
+        <button class="btn ghost sm right" id="btnLogout">切换身份</button>
+      </div>
+      <div class="summary-grid">
+        <div><b id="sumValid">0</b><span>有效邀请</span></div>
+        <div><b id="sumPending">0</b><span>待生效</span></div>
+        <div><b id="sumPoints">0</b><span>成长积分</span></div>
+      </div>
+      <div id="validityTip" style="margin-top:12px"></div>
+    </div>
+
+    <div class="row" style="margin-bottom:14px">
+      <button class="btn ghost sm" data-tab="invitees">邀请进度</button>
+      <button class="btn ghost sm" data-tab="rewards">我的奖励</button>
+      <button class="btn ghost sm" data-tab="rules">活动规则</button>
+    </div>
+
+    <div id="tab-invitees" class="tab card" style="display:none">
+      <h2>完成有效登记</h2>
+      <p class="muted">填上手机号或完成预约到访，邀请才会正式生效并触发奖励</p>
+      <div class="row" style="margin:12px 0">
+        <input id="phoneInput" placeholder="请输入手机号" style="flex:1;border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:13px">
+        <button class="btn sm" id="btnProfile">提交登记</button>
+      </div>
+      <button class="btn ghost sm" id="btnVisit">模拟预约到访</button>
+      <h2 style="margin-top:20px">我邀请的好友</h2>
+      <div id="inviteeList"></div>
+    </div>
+
+    <div id="tab-rewards" class="tab card" style="display:none">
+      <h2>我的奖励与礼遇</h2>
+      <div id="rewardList"></div>
+    </div>
+
+    <div id="tab-rules" class="tab card" style="display:none">
+      <h2>活动规则</h2>
+      <p id="rulesText" class="muted" style="font-size:13px;white-space:pre-wrap"></p>
+      <div class="tip" style="margin-top:14px;margin-bottom:0">同一好友只算一次邀请，默认只计直接邀请；微信授权信息仅用于邀请归因与礼遇发放。</div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/js/c.js?v=20261221-2"></script>
+</body>
+</html>

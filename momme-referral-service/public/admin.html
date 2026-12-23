@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>momme 裂变邀请 · 管理后台</title>
+<link rel="stylesheet" href="/css/app.css?v=20261221-2">
+</head>
+<body>
+<div id="loginView" style="max-width:380px;margin:90px auto;padding:0 16px">
+  <div class="card">
+    <span class="badge">momme 管理后台</span>
+    <h2 style="margin:14px 0 4px">裂变邀请与奖励发放</h2>
+    <p class="muted" style="margin-bottom:18px">独立部署版 · 默认账号 admin / admin123456</p>
+    <div class="field"><label>账号</label><input id="loginUser" value="admin"></div>
+    <div class="field"><label>密码</label><input id="loginPass" type="password" value="admin123456"></div>
+    <button class="btn" id="btnLogin" style="width:100%">登录后台</button>
+  </div>
+</div>
+
+<div id="adminView" class="admin" style="display:none">
+  <aside class="side">
+    <div class="brand"><div class="logo">m</div><div><b>momme 裂变邀请</b><span>独立部署 · 预留整合</span></div></div>
+    <nav class="nav">
+      <button class="active" data-panel="dashboard"><span class="dot"></span>统计看板</button>
+      <button data-panel="activities"><span class="dot"></span>活动管理</button>
+      <button data-panel="rules"><span class="dot"></span>奖励规则</button>
+      <button data-panel="qrcodes"><span class="dot"></span>渠道二维码</button>
+      <button data-panel="relations"><span class="dot"></span>邀请关系</button>
+      <button data-panel="rewards"><span class="dot"></span>奖励审核</button>
+      <button data-panel="wechat"><span class="dot"></span>微信配置</button>
+      <button data-panel="risk"><span class="dot"></span>风控与日志</button>
+    </nav>
+    <div class="side-foot">MIT 开源参考业务模型：芋道 ruoyi-vue-pro<br>当前模式：<span id="modeLabel"></span></div>
+  </aside>
+  <main class="main">
+    <div class="topbar"><h1 id="panelTitle">统计看板</h1><span class="right" id="adminName"></span><button class="btn ghost sm right" id="btnLogout">退出</button></div>
+
+    <div id="panel-dashboard" class="panel active"></div>
+    <div id="panel-activities" class="panel"></div>
+    <div id="panel-rules" class="panel"></div>
+    <div id="panel-qrcodes" class="panel"></div>
+    <div id="panel-relations" class="panel"></div>
+    <div id="panel-rewards" class="panel"></div>
+    <div id="panel-wechat" class="panel"></div>
+    <div id="panel-risk" class="panel"></div>
+  </main>
+</div>
+
+<div class="modal-mask" id="modalMask"><div class="modal" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+<script src="/js/admin.js?v=20261221-2"></script>
+</body>
+</html>

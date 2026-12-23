@@ -1,0 +1,46 @@
+{
+  "mode": "standalone",
+  "port": 3900,
+  "host": "127.0.0.1",
+  "dbEngine": "sqlite",
+  "dbPath": "./data/referral.sqlite",
+  "mysql": {
+    "host": "127.0.0.1",
+    "port": 3306,
+    "user": "referral_user",
+    "password": "",
+    "database": "event_referral",
+    "connectionLimit": 10
+  },
+  "publicBaseUrl": "http://127.0.0.1:3900",
+  "wechat": {
+    "appId": "",
+    "appSecret": "",
+    "token": "",
+    "encodingAESKey": "",
+    "templateId": "",
+    "oauthRedirectUri": ""
+  },
+  "momme": {
+    "apiBase": "https://momme.center/api",
+    "timeoutMs": 8000,
+    "adminToken": "",
+    "couponIssuePath": "/v1/admin/coupons/issue",
+    "lessonIssuePath": "/v1/admin/children/lessons/add",
+    "authVerifyPath": "/v1/admin/auth/profile",
+    "childDetailPath": "/v1/admin/children/:id",
+    "webhookUrl": ""
+  },
+  "security": {
+    "adminTokenTtlHours": 24,
+    "userTokenTtlDays": 30,
+    "defaultAdminUser": "admin",
+    "defaultAdminPassword": "admin123456",
+    "defaultBindMode": "FIRST_BIND",
+    "maxBindDepth": 32,
+    "maxInvitesPerDay": 50
+  },
+  "demo": {
+    "autoSeed": true
+  }
+}

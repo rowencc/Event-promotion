@@ -1,0 +1,32 @@
+{
+  "mode": "momme",
+  "port": 3900,
+  "dbPath": "./data/referral.sqlite",
+  "publicBaseUrl": "https://momme.center/referral",
+  "wechat": {
+    "appId": "wx_已认证服务号AppID",
+    "appSecret": "服务号AppSecret",
+    "token": "与公众号后台一致的Token",
+    "encodingAESKey": "消息加解密密钥",
+    "templateId": "已审核的模板消息ID",
+    "oauthRedirectUri": "https://momme.center/api/momme/referral/oauth/callback"
+  },
+  "momme": {
+    "apiBase": "https://momme.center/api",
+    "timeoutMs": 8000,
+    "adminToken": "由 momme 网关或服务间凭据注入",
+    "couponIssuePath": "/v1/admin/coupons/issue",
+    "lessonIssuePath": "/v1/admin/children/lessons/add",
+    "authVerifyPath": "/v1/admin/auth/profile",
+    "childDetailPath": "/v1/admin/children/:id",
+    "webhookUrl": "https://momme.center/api/v1/admin/referral/events"
+  },
+  "integration": {
+    "note": "整合方式二选一：1) 反向代理将 /api/momme/referral/* 与 /api/v1/admin/referral/* 转发到本服务；2) 在 momme Express 中 require('./src/app').createApp({ config }) 后 app.use('/', referralApp)。后台鉴权与发券/课时发放通过 adapters/momme.*.js 切换。",
+    "mountPrefix": "",
+    "inheritAdminAuth": true,
+    "inheritCouponService": true,
+    "inheritLessonService": true,
+    "shareDatabase": false
+  }
+}
